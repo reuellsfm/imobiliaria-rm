@@ -126,6 +126,6 @@ python exemplo_uso.py
 
 ## 👤 Autor
 
-Trabalho desenvolvido para a disciplina de Programação — **Reuell Serafim de Lima Queiroz — UNIFECAF**.
+Trabalho desenvolvido para a disciplina de Programação — **Reuell S. — UNIFECAF**.
 
 ---
