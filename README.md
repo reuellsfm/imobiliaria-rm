@@ -1,4 +1,4 @@
-# 🏡 Imobiliária R.M — Gerador de Orçamento de Aluguel
+# Imobiliária R.M — Gerador de Orçamento de Aluguel
 
 Aplicação web em **Python + Flask** que gera orçamentos de aluguel para a imobiliária R.M., com geração de **arquivo CSV** contendo as 12 parcelas do contrato.
 
@@ -6,20 +6,20 @@ Aplicação web em **Python + Flask** que gera orçamentos de aluguel para a imo
 
 ---
 
-## 🎯 Funcionalidades
+## Funcionalidades
 
-- ✅ Cálculo de aluguel para **Apartamento**, **Casa** e **Estúdio**
-- ✅ Acréscimo por quartos adicionais (R$ 200 apto / R$ 250 casa)
-- ✅ Acréscimo de garagem (R$ 300)
-- ✅ Estacionamento para estúdio (R$ 250 por 2 vagas + R$ 60/vaga extra)
-- ✅ Desconto de 5 % em apartamento para quem não tem crianças
-- ✅ Contrato de R$ 2.000,00 parcelado em até 5x
-- ✅ **Download de CSV** com as 12 parcelas
-- ✅ Interface web responsiva
+- Cálculo de aluguel para **Apartamento**, **Casa** e **Estúdio**
+- Acréscimo por quartos adicionais (R$ 200 apto / R$ 250 casa)
+- Acréscimo de garagem (R$ 300)
+- Estacionamento para estúdio (R$ 250 por 2 vagas + R$ 60/vaga extra)
+- Desconto de 5 % em apartamento para quem não tem crianças
+- Contrato de R$ 2.000,00 parcelado em até 5x
+- **Download de CSV** com as 12 parcelas
+- Interface web responsiva
 
 ---
 
-## 🧱 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 imobiliaria_rm/
@@ -44,11 +44,11 @@ imobiliaria_rm/
 
 ---
 
-## 🚀 Como executar
+## Como executar
 
 ### 1. Clonar o repositório
 ```bash
-git clone https://github.com/SEU_USUARIO/imobiliaria-rm.git
+git clone https://github.com/reuellsfm/imobiliaria-rm.git
 cd imobiliaria-rm
 ```
 
@@ -73,7 +73,7 @@ python app.py
 
 Acesse no navegador: **http://127.0.0.1:5000**
 
-### Bônus — testar sem Flask
+### Testar sem Flask
 Para ver os cálculos funcionando direto no terminal:
 ```bash
 python exemplo_uso.py
@@ -81,7 +81,7 @@ python exemplo_uso.py
 
 ---
 
-## 🧠 Princípios de POO aplicados
+## Princípios de POO aplicados
 
 | Princípio | Onde aparece |
 |-----------|--------------|
@@ -92,7 +92,7 @@ python exemplo_uso.py
 
 ---
 
-## 📐 Regras de Negócio
+## Regras de Negócio
 
 | Tipo | Valor base | Quarto extra | Garagem | Desconto |
 |------|-----------|--------------|---------|----------|
@@ -104,7 +104,7 @@ python exemplo_uso.py
 
 ---
 
-## 🧪 Exemplos de cálculo
+## Exemplos de cálculo
 
 | Cenário | Cálculo | Resultado |
 |---------|---------|-----------|
@@ -114,7 +114,7 @@ python exemplo_uso.py
 
 ---
 
-## 📚 Tecnologias
+## Tecnologias
 
 - **Python 3.10+**
 - **Flask 3.0** — micro-framework web
@@ -124,7 +124,7 @@ python exemplo_uso.py
 
 ---
 
-## 👤 Autor
+## Autor
 
 Trabalho desenvolvido para a disciplina de Programação — **Reuell S. — UNIFECAF**.
 
