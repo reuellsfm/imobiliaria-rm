@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Novo Orçamento · Imobiliária R.M{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Orçamento de aluguel</p>
+    <h1>Encontre o lar ideal e descubra o valor em segundos.</h1>
+    <p class="lead">
+        Selecione o tipo de imóvel, configure os detalhes que combinam com você
+        e gere um orçamento completo, com as 12 parcelas exportáveis em CSV.
+    </p>
+</section>
+
+<form action="{{ url_for('gerar_orcamento') }}" method="POST" class="form-card" id="form-orcamento">
+    <!-- Tipo de imóvel -->
+    <fieldset class="field-group">
+        <legend>1. Qual é o tipo do imóvel?</legend>
+        <div class="tipo-grid">
+            <label class="tipo-card">
+                <input type="radio" name="tipo" value="apartamento" checked>
+                <span class="tipo-icon">🏢</span>
+                <span class="tipo-nome">Apartamento</span>
+                <span class="tipo-desc">A partir de R$ 700,00</span>
+            </label>
+            <label class="tipo-card">
+                <input type="radio" name="tipo" value="casa">
+                <span class="tipo-icon">🏡</span>
+                <span class="tipo-nome">Casa</span>
+                <span class="tipo-desc">A partir de R$ 900,00</span>
+            </label>
+            <label class="tipo-card">
+                <input type="radio" name="tipo" value="estudio">
+                <span class="tipo-icon">🏠</span>
+                <span class="tipo-nome">Estúdio</span>
+                <span class="tipo-desc">R$ 1.200,00 fixo</span>
+            </label>
+        </div>
+    </fieldset>
+
+    <!-- Quartos (Apartamento / Casa) -->
+    <fieldset class="field-group" id="campo-quartos">
+        <legend>2. Quantos quartos?</legend>
+        <div class="number-row">
+            <input type="number" name="quartos" min="1" max="5" value="1" id="quartos">
+            <p class="help">+ R$ 200,00 por quarto extra (apartamento) · + R$ 250,00 por quarto extra (casa)</p>
+        </div>
+    </fieldset>
+
+    <!-- Garagem (Apartamento / Casa) -->
+    <fieldset class="field-group" id="campo-garagem">
+        <legend>3. Vai precisar de garagem?</legend>
+        <label class="switch">
+            <input type="checkbox" name="garagem">
+            <span>Sim, incluir vaga de garagem (+ R$ 300,00)</span>
+        </label>
+    </fieldset>
+
+    <!-- Crianças (somente Apartamento) -->
+    <fieldset class="field-group" id="campo-criancas">
+        <legend>4. Possui crianças na família?</legend>
+        <div class="radio-row">
+            <label>
+                <input type="radio" name="possui_criancas" value="sim" checked>
+                Sim
+            </label>
+            <label>
+                <input type="radio" name="possui_criancas" value="nao">
+                Não (desconto de 5% no aluguel)
+            </label>
+        </div>
+    </fieldset>
+
+    <!-- Estacionamento (somente Estudio) -->
+    <fieldset class="field-group hidden" id="campo-vagas">
+        <legend>2. Vagas de estacionamento (estúdio)</legend>
+        <div class="number-row">
+            <input type="number" name="vagas_estacionamento" min="0" max="10" value="0" id="vagas">
+            <p class="help">
+                0 = sem estacionamento · 2 vagas = R$ 250,00 ·
+                Cada vaga acima de 2 = + R$ 60,00
+            </p>
+        </div>
+    </fieldset>
+
+    <!-- Parcelamento do contrato -->
+    <fieldset class="field-group">
+        <legend>5. Contrato (R$ 2.000,00) em quantas parcelas?</legend>
+        <div class="parcelas-row">
+            {% for n in [1,2,3,4,5] %}
+                <label class="parcela-pill">
+                    <input type="radio" name="parcelas_contrato" value="{{ n }}" {% if n == 5 %}checked{% endif %}>
+                    <span>{{ n }}x</span>
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+
+    <button type="submit" class="btn-primary">Calcular orçamento →</button>
+</form>
+
+<script>
+// Mostra/esconde campos conforme o tipo de imóvel selecionado.
+const radios = document.querySelectorAll('input[name="tipo"]');
+const campoQuartos = document.getElementById('campo-quartos');
+const campoGaragem = document.getElementById('campo-garagem');
+const campoCriancas = document.getElementById('campo-criancas');
+const campoVagas = document.getElementById('campo-vagas');
+
+function atualizarCampos() {
+    const tipo = document.querySelector('input[name="tipo"]:checked').value;
+    if (tipo === 'apartamento') {
+        campoQuartos.classList.remove('hidden');
+        campoGaragem.classList.remove('hidden');
+        campoCriancas.classList.remove('hidden');
+        campoVagas.classList.add('hidden');
+    } else if (tipo === 'casa') {
+        campoQuartos.classList.remove('hidden');
+        campoGaragem.classList.remove('hidden');
+        campoCriancas.classList.add('hidden');
+        campoVagas.classList.add('hidden');
+    } else { // estudio
+        campoQuartos.classList.add('hidden');
+        campoGaragem.classList.add('hidden');
+        campoCriancas.classList.add('hidden');
+        campoVagas.classList.remove('hidden');
+    }
+}
+
+radios.forEach(r => r.addEventListener('change', atualizarCampos));
+atualizarCampos();
+</script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Resultado do orçamento · Imobiliária R.M{% endblock %}
+
+{% block content %}
+<section class="result-hero">
+    <p class="eyebrow">Orçamento gerado</p>
+    <h1>{{ resumo.tipo_imovel }}
+        {% if resumo.tipo_imovel != "Estúdio" %}
+            · {{ resumo.quartos }} quarto{{ "s" if resumo.quartos > 1 }}
+        {% endif %}
+    </h1>
+</section>
+
+<div class="cards-row">
+    <div class="card-stat highlight">
+        <p class="label">Aluguel mensal</p>
+        <p class="value">R$ {{ "%.2f"|format(resumo.aluguel_mensal) }}</p>
+    </div>
+    <div class="card-stat">
+        <p class="label">Contrato ({{ resumo.parcelas_contrato }}x)</p>
+        <p class="value">R$ {{ "%.2f"|format(resumo.valor_parcela_contrato) }}</p>
+        <p class="sub">Total: R$ {{ "%.2f"|format(resumo.valor_contrato) }}</p>
+    </div>
+    <div class="card-stat">
+        <p class="label">1º mês (aluguel + 1ª parc.)</p>
+        <p class="value">R$ {{ "%.2f"|format(resumo.total_primeiro_mes) }}</p>
+    </div>
+    <div class="card-stat">
+        <p class="label">Total em 12 meses</p>
+        <p class="value">R$ {{ "%.2f"|format(resumo.total_12_meses) }}</p>
+    </div>
+</div>
+
+<section class="parcelas-section">
+    <div class="parcelas-head">
+        <h2>Detalhamento das 12 parcelas</h2>
+        <form action="{{ url_for('download_csv') }}" method="POST" class="inline-form">
+            {% for chave, valor in params.items() %}
+                <input type="hidden" name="{{ chave }}" value="{{ valor }}">
+            {% endfor %}
+            <button type="submit" class="btn-secondary">⬇ Baixar CSV</button>
+        </form>
+    </div>
+
+    <div class="tabela-wrap">
+        <table class="tabela-parcelas">
+            <thead>
+                <tr>
+                    <th>Mês</th>
+                    <th>Vencimento</th>
+                    <th>Aluguel</th>
+                    <th>Parcela do contrato</th>
+                    <th>Total do mês</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in parcelas %}
+                <tr {% if p.parcela_contrato > 0 %}class="com-contrato"{% endif %}>
+                    <td>{{ p.mes }}</td>
+                    <td>{{ p.vencimento }}</td>
+                    <td>R$ {{ "%.2f"|format(p.aluguel) }}</td>
+                    <td>
+                        {% if p.parcela_contrato > 0 %}
+                            R$ {{ "%.2f"|format(p.parcela_contrato) }}
+                        {% else %}
+                            <span class="muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>R$ {{ "%.2f"|format(p.total_mes) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="action-row">
+    <a href="{{ url_for('index') }}" class="btn-ghost">← Fazer novo orçamento</a>
+</div>
+{% endblock %}
